@@ -2,10 +2,9 @@
 Dit is de debriefing voor het project Hoe fossielvrij is deze laadpaal, na aanleiding van het kennismakingsgesprek en de slides daarbij heb ik deze debriefing samengesteld.
 
 ## Wie is de aanvrager
-- Bedrijf:
-- Voor en achternamen van contactpersonen:
-- Contact gegevens en manier van communiceren
-- Datum
+- Bedrijf: De Voorhoede, Green Caravan.
+- Contact gegevens en manier van communiceren:
+Er wordt met de opdrachtgever gecommuniceerd via Slack, daarnaast is er een weekly check-in waarin we bespreken hoe en wat er gebeurt is in de sprint die daaraan vooraf is gegaan.
 
 ## Uitdaging
 Het probleem is dat sommige mensen met elektrische oplaadbare auto's denken dat ze compleet groen rijden, daarbij komt kijken dat de meeste oplaadbare auto's gebruikers laden op het moment dat ze thuis zijn van werk. Op dat moment in Nederland gebruiken we heel veel 'vieze' energie, denk aan gas, kolen en olie. Je rijd dan wel groen maar de energie die je in je auto stopt is 'vies' opgewekt. Dat betekent dat je niet CO2 uitstoot uit je auto maar dat je dat dus eigenlijk wel doet door het laden van je auto.
