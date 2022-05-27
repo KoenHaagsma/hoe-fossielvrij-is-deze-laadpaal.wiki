@@ -103,3 +103,30 @@ app.get('/em', async (req, res) => {
     }
 });
 ```
+
+<br>
+
+**Energy Providers:** <br>
+```javascript
+app.get('/ep', async (req, res) => {
+    const client = new InfluxDB({ url: INFLUXDB_URL, token: INFLUXDB_KEY });
+    const queryApi = client.getQueryApi(INFLUXDB_ORG);
+
+    const query = `
+    from(bucket: "providers")
+    |> range(start: -28h, stop: -24h)
+    |> filter(fn: (r) => r["_measurement"] == "past_providers")
+    `;
+
+    try {
+        const rows = await queryApi.collectRows(query);
+        const data = Object.entries(groupBy(rows, '_field'));
+        res.json(data);
+    } catch (error) {
+        console.error(error);
+        res.json({ error });
+    }
+});
+```
+
+
