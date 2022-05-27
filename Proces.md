@@ -72,6 +72,8 @@ app.get('/ev', async (req, res) => {
 });
 ```
 
+<br>
+
 **Electricity Map:** <br>
 
 ```javascript
