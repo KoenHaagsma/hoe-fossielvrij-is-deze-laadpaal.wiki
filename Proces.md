@@ -129,4 +129,8 @@ app.get('/ep', async (req, res) => {
 });
 ```
 
+Nadat ik de data heb opgehaald is het voor mij nog vrij onduidelijk wat ik nu precies ga doen, dus ik heb ook nog een mock-up gemaakt van de eventuele schermen die ik wil hebben.
+
+Daarnaast heb ik ook nog gekeken naar een eventueel color theme die ik wil gebruiken.
+
 
