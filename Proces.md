@@ -18,7 +18,7 @@ Daarnaast voordat ik met de data aan de slag ging ben ik begonnen met het nadenk
 ```
 
 Hieronder hoe ik de data retrieve van alle 4 de bronnen: <br>
-Shell loadingpoles map: <br>
+**Shell loadingpoles map:** <br>
 ```javascript
 app.get('/sr', async (req, res) => {
     const decimalPoints = 16;
@@ -39,6 +39,28 @@ app.get('/sr', async (req, res) => {
         const response = await fetch(url);
         const data = await response.json();
 
+        res.json(data);
+    } catch (error) {
+        console.error(error);
+        res.json({ error });
+    }
+});
+```
+<br>
+**All EV's**<br>
+```
+app.get('/ev', async (req, res) => {
+    const x = Xray();
+
+    try {
+        const data = await x('https://ev-database.nl/', '.list-item', [
+            {
+                make: 'h2 span',
+                model: '.model',
+                efficiency: '.efficiency',
+                topspeed: '.topspeed',
+            },
+        ]);
         res.json(data);
     } catch (error) {
         console.error(error);
