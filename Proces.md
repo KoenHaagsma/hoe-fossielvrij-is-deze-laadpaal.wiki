@@ -17,8 +17,8 @@ Daarnaast voordat ik met de data aan de slag ging ben ik begonnen met het nadenk
 - Persoonlijke berichten/visualisaties waarin te zien is hoeveel de gebruiker heeft uitgestoot als de gebruiker uitstoot.
 ```
 
-Hieronder hoe ik de data retrieve van alle 4 de bronnen:
-Shell loadingpoles map:
+Hieronder hoe ik de data retrieve van alle 4 de bronnen: <br>
+Shell loadingpoles map: <br>
 ```javascript
 app.get('/sr', async (req, res) => {
     const decimalPoints = 16;
