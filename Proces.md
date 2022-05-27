@@ -48,7 +48,7 @@ app.get('/sr', async (req, res) => {
 ```
 <br>
 **All EV's**<br>
-```
+```javascript
 app.get('/ev', async (req, res) => {
     const x = Xray();
 
