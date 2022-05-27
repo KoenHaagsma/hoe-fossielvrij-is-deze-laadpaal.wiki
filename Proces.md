@@ -17,4 +17,32 @@ Daarnaast voordat ik met de data aan de slag ging ben ik begonnen met het nadenk
 - Persoonlijke berichten/visualisaties waarin te zien is hoeveel de gebruiker heeft uitgestoot als de gebruiker uitstoot.
 ```
 
-Hieronder de voorbeelden van hoe ik de data retrieve van alle 4 de bronnen:
+Hieronder hoe ik de data retrieve van alle 4 de bronnen:
+Shell loadingpoles map:
+```javascript
+app.get('/sr', async (req, res) => {
+    const decimalPoints = 16;
+    const plusMinus = 0.03;
+    const zoomValue = 15;
+
+    const lngF = formatLngLat(req.query.lng, decimalPoints, plusMinus, true);
+    const lngS = formatLngLat(req.query.lng, decimalPoints, plusMinus, false);
+    const latF = formatLngLat(req.query.lat, decimalPoints, plusMinus, true);
+    const latS = formatLngLat(req.query.lat, decimalPoints, plusMinus, false);
+
+    try {
+        // Lesser values first!
+        const url = `https://ui-map.shellrecharge.com/api/map/v2/markers/${lngS}/${lngF}/${latS}/${latF}/${zoomValue}`;
+        // Example URL
+        // const url = `https://ui-map.shellrecharge.com/api/map/v2/markers/${4.8130318780517545}/${4.8679635186767545}/${52.37003725903988}/${52.39298456934279}/${zoomValue}`;
+        console.log(url);
+        const response = await fetch(url);
+        const data = await response.json();
+
+        res.json(data);
+    } catch (error) {
+        console.error(error);
+        res.json({ error });
+    }
+});
+```
