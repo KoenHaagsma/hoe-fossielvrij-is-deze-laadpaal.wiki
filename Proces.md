@@ -129,6 +129,8 @@ app.get('/ep', async (req, res) => {
 });
 ```
 
-Ik moest natuurlijk wat met deze data dus ik heb alvast een setup'je gemaakt met MapBox om de laadpalen in te laden als markers. De volgende stap is die punten plotten doormiddel van Mapbox:
+Ik moest natuurlijk wat met deze data dus ik heb alvast een setup'je gemaakt met MapBox om de laadpalen in te laden als markers. De volgende stap is die punten plotten doormiddel van Mapbox:<br>
+![Plotted points first try](./images/Plotting_points.png)
 
 Nadat ik de data heb opgehaald is het voor mij nog vrij onduidelijk wat ik nu precies ga doen, dus ik heb ook nog een mock-up gemaakt van de eventuele schermen die ik wil hebben:
+![First mockup](./images/Mock-up_1.png)
