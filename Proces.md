@@ -147,3 +147,5 @@ Als elektrisch rijder, wil ik graag weten bij welke laadpaal ik het meest duurza
 
 - **Beste laadmoment bij laadpaal vinden** <br>
 Als elektrisch rijder, wil ik graag weten op welk moment er het minste fossiele elektriciteit uit mijn laadpaal komt, zodat ik mijn auto zo duurzaam mogelijk oplaadt.
+
+- Weekly nerd artikel: Lazy loading
