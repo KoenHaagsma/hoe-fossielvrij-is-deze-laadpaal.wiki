@@ -16,6 +16,8 @@ Cijfertjes kunnen daarbij te weinig zeggen, EV gebruikers weten niet allemaal wa
 ## Aanleiding
 We doen dit om de data die beschikbaar is te vertalen naar iets wat bruikbaar is voor de EV gebruikers, we proberen die mensen te motiveren om groen te laden, de data is hiervoor beschikbaar maar er is nog niets voor gebouwd.
 
+## Doelstelling
+
 ## Oplevering
 Uiteindelijk wordt er een Web app geleverd die de gebruiker zeker op zijn mobiel kan gebruiken, niemand pakt namelijk even snel z'n laptop uit z'n broekzak. Die webapp moet ervoor zorgen dat de gebruiker kan zien op welk moment welke paal het groenst laad en waar de gebruiker het meest dichtbij is.
 De gebruiker daarbij motiveren om die paal te gebruiken is belangrijk, is de gebruiker in staat om nog iets verder te rijden om dan groen te laden.
@@ -29,8 +31,13 @@ Specifieke functies:
 - In de webapp een doel kunnen instellen van hoeveel CO2 de gebruikers max. per dag, maand, jaar willen uitstoten.
 - Persoonlijke berichten/visualisaties waarin te zien is hoeveel de gebruiker heeft uitgestoot als de gebruiker uitstoot.
 
+## Randvoorwaarden
+
+
 ## Effecten
 Het maatschappelijke doel van dit project is natuurlijk om te zorgen dat we meer groene energie gaan gebruiken, we moeten zorgen dat gebruikers er bewust van zijn wat ze nu uitstoten bij het rijden van een elektrische auto. Nu wordt een elektrische auto verheerlijkt waardoor we allemaal denken dat we echt groen rijden terwijl dat niet zo is. De auto wordt gewoon geladen met energie dat komt van bijvoorbeeld kolen, gas of olie en niet van bijvoorbeeld solar, hydro en wind.
 
 ## Gebruikers van het eindresultaat
 De gebruikers van het eindproduct zijn: Elektrische plug-in autorijders die laden met een laadpas aan een laadpaal.
+
+## Relatie met andere projecten
