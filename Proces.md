@@ -134,3 +134,16 @@ Ik moest natuurlijk wat met deze data dus ik heb alvast een setup'je gemaakt met
 
 Nadat ik de data heb opgehaald is het voor mij nog vrij onduidelijk wat ik nu precies ga doen, dus ik heb ook nog een mock-up gemaakt van de eventuele schermen die ik wil hebben:
 ![First mockup](./images/Mock-up_1.png)
+
+## Week 2
+In week 2 ben ik verder gaan werken aan de map en de techniek die ik wil gaan gebruiken. Ik heb eerst gekozen voor React als een goede uitdaging, maar ik denk dat ik meer kan met PUG en express. Ik heb het project daarom daarin omgezet. De map heb ik nu op de pagina geplot en daar staan nu ook de laadpalen op geplot. 
+
+Daarnaast zijn we in week 2 weer langs geweest bij De Voorhoede om onze ideeën te bekijken en eventuele prototypes die we al hadden.
+Ik heb vooral besproken wat me idee is en uit welke user stories ik gekozen heb.
+
+Ik heb gekozen voor 2 user stories:
+- Beste laadpaal vinden
+Als elektrisch rijder, wil ik graag weten bij welke laadpaal ik het meest duurzaam kan laden, zodat ik mijn auto zo duurzaam mogelijk oplaadt.
+
+- Beste laadmoment bij laadpaal vinden
+Als elektrisch rijder, wil ik graag weten op welk moment er het minste fossiele elektriciteit uit mijn laadpaal komt, zodat ik mijn auto zo duurzaam mogelijk oplaadt.
