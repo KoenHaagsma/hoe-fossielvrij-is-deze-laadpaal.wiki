@@ -142,8 +142,8 @@ Daarnaast zijn we in week 2 weer langs geweest bij De Voorhoede om onze ideeën 
 Ik heb vooral besproken wat me idee is en uit welke user stories ik gekozen heb.
 
 Ik heb gekozen voor 2 user stories:
-- Beste laadpaal vinden
+- **Beste laadpaal vinden** <br>
 Als elektrisch rijder, wil ik graag weten bij welke laadpaal ik het meest duurzaam kan laden, zodat ik mijn auto zo duurzaam mogelijk oplaadt.
 
-- Beste laadmoment bij laadpaal vinden
+- **Beste laadmoment bij laadpaal vinden** <br>
 Als elektrisch rijder, wil ik graag weten op welk moment er het minste fossiele elektriciteit uit mijn laadpaal komt, zodat ik mijn auto zo duurzaam mogelijk oplaadt.
