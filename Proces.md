@@ -155,4 +155,50 @@ Hier het nieuwe design na deze week aan feedback en ideeën:<br><br>
 ![Second mockup](./images/Mock-up_week_2.png)
 <br>
 
-Daarnaast ben ik deze week natuurlijk ook al bezig geweest met code, ik heb dus het project omgezet naar een nieuwe stack en daarnaast ben ik bezig geweest om event-listeners te creëren op markers die geplot zijn op de map, ik wil namelijk als er iemand op een marker klikt dat hij/zij de details ziet van die paal.
+Daarnaast ben ik deze week natuurlijk ook al bezig geweest met code, ik heb dus het project omgezet naar een nieuwe stack en daarnaast ben ik bezig geweest om event-listeners te creëren op markers die geplot zijn op de map, ik wil namelijk als er iemand op een marker klikt dat hij/zij de details ziet van die paal:<br><br>
+
+```javascript
+map.on('load', async () => {
+        try {
+            const response = await fetch(`/poles?lng=${position.lng}&lat=${position.lat}`);
+            const data = await response.json();
+
+            data.map((singleMarker) => {
+                const marker = new mapboxgl.Marker({
+                    scale: 0.5,
+                })
+                    .setLngLat([singleMarker.coordinates.longitude, singleMarker.coordinates.latitude])
+                    .addTo(map);
+
+                marker._element.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const detailContainer = document.querySelector('.details');
+
+                    console.log(detailContainer.classList.contains('open'));
+
+                    if (detailContainer.classList.contains('open')) {
+                        detailContainer.classList.remove('open');
+                    } else {
+                        detailContainer.classList.add('open');
+                    }
+
+                    console.log(detailContainer);
+                    console.log(`click - ${singleMarker.operatorName} - ${singleMarker.uniqueKey}`);
+                });
+            });
+        } catch (e) {
+            console.error(e);
+        }
+
+        map.addControl(
+            new mapboxgl.GeolocateControl({
+                positionoptions: {
+                    enableHighAccuracy: true,
+                },
+                trackUserLocation: true,
+                showUserHeading: true,
+            }),
+            'top-right',
+        );
+    });
+```
