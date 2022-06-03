@@ -155,7 +155,7 @@ Hier het nieuwe design na deze week aan feedback en ideeën:<br><br>
 ![Second mockup](./images/Mock-up_week_2.png)
 <br>
 
-Daarnaast ben ik deze week natuurlijk ook al bezig geweest met code, ik heb dus het project omgezet naar een nieuwe stack en daarnaast ben ik bezig geweest om event-listeners te creëren op markers die geplot zijn op de map, ik wil namelijk als er iemand op een marker klikt dat hij/zij de details ziet van die paal:<br><br>
+Daarnaast ben ik deze week natuurlijk ook al bezig geweest met code, ik heb dus het project omgezet naar een nieuwe stack en daarnaast ben ik bezig geweest om event-listeners te creëren op markers die geplot zijn op de map, ik wil namelijk als er iemand op een marker klikt dat hij/zij de details ziet van die paal:<br>
 
 ```javascript
 map.on('load', async () => {
@@ -202,3 +202,5 @@ map.on('load', async () => {
         );
     });
 ```
+
+Ik kan dus nu per individuele paal de paal selecteren en daarbij informatie laten zien, de volgende stap is dan ook om de details te tonen en verschillende data bronnen te combineren, daarnaast ga ik ook een list view implementeren omdat een list view sneller kijkt dan een map view als je bijvoorbeeld in de auto dit aan het bekijken bent.
