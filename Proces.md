@@ -151,7 +151,7 @@ Als elektrisch rijder, wil ik graag weten op welk moment er het minste fossiele 
 Deze week hebben we ook 2 feedback gesprekken gehad op school en vanuit daar ben ik verder gaan werken omdat het idee nogal vaag was:
 Ik heb zoals hierboven beschreven mijn tech stack veranderd omdat ik niet precies kan onderbouwen waarom ik React wil gebruiken, daarnaast denk ik dat ik in React nog te weinig weet om dit helemaal netjes te krijgen.
 Daarnaast hebben we een design review gehad en vanuit daar heb ik een nieuw design gemaakt de bevindingen uit de twee gesprekken staan in de issues:
-Hier het nieuwe design na deze week aan feedback en ideeën:<br>
+Hier het nieuwe design na deze week aan feedback en ideeën:<br><br>
 ![Second mockup](./images/Mock-up_week_2.png)
 <br>
 
