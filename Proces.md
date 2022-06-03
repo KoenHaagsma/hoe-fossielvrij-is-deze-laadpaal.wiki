@@ -152,6 +152,6 @@ Deze week hebben we ook 2 feedback gesprekken gehad op school en vanuit daar ben
 Ik heb zoals hierboven beschreven mijn tech stack veranderd omdat ik niet precies kan onderbouwen waarom ik React wil gebruiken, daarnaast denk ik dat ik in React nog te weinig weet om dit helemaal netjes te krijgen.
 Daarnaast hebben we een design review gehad en vanuit daar heb ik een nieuw design gemaakt de bevindingen uit de twee gesprekken staan in de issues:
 Hier het nieuwe design na deze week aan feedback en ideeën:
-![]()
+![Second mockup](./images/Mock-up_1.png)
 
 Daarnaast ben ik deze week natuurlijk ook al bezig geweest met code, ik heb dus het project omgezet naar een nieuwe stack en daarnaast ben ik bezig geweest om event-listeners te creëren op markers die geplot zijn op de map, ik wil namelijk als er iemand op een marker klikt dat hij/zij de details ziet van die paal.
