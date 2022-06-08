@@ -204,3 +204,8 @@ map.on('load', async () => {
 ```
 
 Ik kan dus nu per individuele paal de paal selecteren en daarbij informatie laten zien, de volgende stap is dan ook om de details te tonen en verschillende data bronnen te combineren, daarnaast ga ik ook een list view implementeren omdat een list view sneller kijkt dan een map view als je bijvoorbeeld in de auto dit aan het bekijken bent.
+
+## Week 3
+Week 3 ben ik echt begonnen met het bouwen van alles wat ik tot nu toe heb ontworpen. Met MapBox.js bezig geweest om de punten te plotten maar nu met custom div's waarin een custom image staat van een marker, omdat ik daarmee ervoor kan zorgen dat de afbeeldingen verschillende kleuren krijgen op basis van hoe groen een paal is.
+
+Tijdens de week 3 code review ben ik erachter gekomen dat de manier waarop ik data van de client naar de server en weer terug kan sturen. Nu kan ik daar mee verder en is die onzekerheid weggenomen.
