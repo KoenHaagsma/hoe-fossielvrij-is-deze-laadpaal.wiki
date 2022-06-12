@@ -213,3 +213,5 @@ Tijdens de week 3 code review ben ik erachter gekomen dat de manier waarop ik da
 Tijdens de design review van week 3 heb ik het idee besproken om misschien iets te doen met de EV database data, het idee van mij was dat ik een soort van picker ging maken voor een elektrische auto op basis van de data die we hebben, een soort van auto uitkiezer maar dan de groenste auto, dus op basis van het aantal KWH per KM en hoeveel capaciteit zo'n auto heeft. Tijdens de design review kwamen we erachter dat er nog meer data voor nodig is om het echt persoonlijk te maken, want je wilt natuurlijk ook weten hoe een EV bestuurder rijdt en hoeveel hij rijdt die data kunnen we wel vragen aan de gebruiker maar met de data die we hebben kunnen we niet zoveel, dus daarom gekozen om gewoon verder te gaan met de map die ik aan het maken ben.
 
 Nadat ik dat gesprek heb gehad ben ik verder gegaan met het bouwen van de applicatie en heb daar flinke sprongen in gemaakt, hier het resultaat na week 3:
+
+![Resultaat week 3 image](./images/Resultaat_Week_3.png)
