@@ -495,5 +495,10 @@ self.addEventListener('fetch', (event) => {
             }),
     );
 });
-
 ```
+
+Het plan voor week 4 is om het design die ik heb gemaakt er sowieso in te krijgen, daarnaast wil ik ook nog duidelijker maken waarom de gebruiker bij een andere paal zou gaan laden, dit wil ik gaan doen door de vuilste palen ook te laten zien om een contrast te creëren op de map.
+
+Net zoals in week 3 ga ik in week 4 weer heel veel doen aan de code en zorgen dat er in week 4 een compleet concept klaar staat.
+
+## Week 4
