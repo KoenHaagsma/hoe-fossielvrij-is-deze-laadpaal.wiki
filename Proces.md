@@ -215,3 +215,199 @@ Tijdens de design review van week 3 heb ik het idee besproken om misschien iets 
 Nadat ik dat gesprek heb gehad ben ik verder gegaan met het bouwen van de applicatie en heb daar flinke sprongen in gemaakt, hier het resultaat na week 3:
 
 ![Resultaat week 3 image](./images/Resultaat_Week_3.png)
+
+In week 3 dan ook veel code geschreven:<br>
+**Hier laad ik de belangrijkste punten op de map: 1 punt voor beste paal, 1 punt voor locatie van de gebruiker en de lijn daartussen**
+```javascript
+map.on('load', async () => {
+        try {
+            const bigListButton = document.querySelector('.listButton');
+            userLocationButton.style.display = 'flex';
+            bottomMenu.style.display = 'flex';
+
+            map.addControl(geocoder);
+
+            bigListButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                location.href = '/list';
+            });
+
+            const response = await fetch(`/poles?lng=${position.lng}&lat=${position.lat}`);
+            const data = await response.json();
+
+            // Show best pole
+            const bestPole = data.shift();
+            const HTMLMarkerBest = document.createElement('div');
+            HTMLMarkerBest.className = 'custom-marker-best-pole';
+            const bestMarker = new mapboxgl.Marker(HTMLMarkerBest, {
+                scale: 0.5,
+            })
+                .setLngLat([bestPole.coordinates.longitude, bestPole.coordinates.latitude])
+                .addTo(map);
+
+            // Show personal position
+            const HTMLMarkerPersonal = document.createElement('div');
+            HTMLMarkerPersonal.className = 'custom-marker-personal';
+            const personalMarker = new mapboxgl.Marker(HTMLMarkerPersonal, {
+                scale: 0.5,
+            })
+                .setLngLat([position.lng, position.lat])
+                .addTo(map);
+
+            // Draw line between person and best pole
+            // Add line to map
+            map.addSource('absoluteline', {
+                type: 'geojson',
+                lineMetrics: true,
+                data: {
+                    type: 'Feature',
+                    properties: {
+                        title: `Afstand: ${bestPole.distance}`,
+                    },
+                    geometry: {
+                        type: 'LineString',
+                        coordinates: [
+                            [bestPole.coordinates.longitude, bestPole.coordinates.latitude],
+                            [position.lng, position.lat],
+                        ],
+                    },
+                },
+            });
+
+            // Draw line on map
+            map.addLayer({
+                id: 'absoluteline',
+                type: 'line',
+                source: 'absoluteline',
+                layout: {
+                    'line-join': 'round',
+                    'line-cap': 'round',
+                },
+                paint: {
+                    'line-color': '#46BD54',
+                    'line-width': 4,
+                    'line-gradient': [
+                        'interpolate',
+                        ['linear'],
+                        ['line-progress'],
+                        0,
+                        `#46BD54`,
+                        0.75,
+                        `#46BD54`,
+                        1,
+                        `#060F2B`,
+                    ],
+                },
+            });
+```
+
+**Hier laad ik de overige punten op de map met de bij behorende kleur van hoe groen de paal is op dat moment, zoals te zien hieronder exporteer ik deze functie waardoor ik per plaats verschillende punten kan inladen**
+
+```javascript
+function addToMap(map, data) {
+    data.map((singleMarker) => {
+        const HTMLMarker = document.createElement('div');
+        HTMLMarker.className = 'custom-marker';
+        HTMLMarker.classList.add(`marker-${singleMarker.score}`);
+
+        // Pop up for testing energy providers
+        const popup = new mapboxgl.Popup({ offset: 25 }).setText(`${singleMarker.operatorName}`);
+
+        const marker = new mapboxgl.Marker(HTMLMarker, {
+            scale: 0.4,
+        })
+            .setLngLat([singleMarker.coordinates.longitude, singleMarker.coordinates.latitude])
+            .setPopup(popup)
+            .addTo(map);
+
+        marker._element.addEventListener('click', (event) => {
+            event.preventDefault();
+            console.log('click marker');
+        });
+    });
+}
+
+export { addToMap };
+```
+
+**Om de data te krijgen ben ik bezig geweest met node en express om die data te laden, om er zo voor te zorgen dat ik de client ontlast.**
+```javascript
+app.get('/poles', async (req, res) => {
+    const decimalPoints = 16;
+    const plusMinusLat = 0.01;
+    const plusMinusLng = 0.01;
+    const zoomValue = 15;
+
+    const lngF = formatLngLat(req.query.lng, decimalPoints, plusMinusLng, true);
+    const lngS = formatLngLat(req.query.lng, decimalPoints, plusMinusLng, false);
+    const latF = formatLngLat(req.query.lat, decimalPoints, plusMinusLat, true);
+    const latS = formatLngLat(req.query.lat, decimalPoints, plusMinusLat, false);
+
+    try {
+        const client = new InfluxDB({ url: process.env.INFLUXDB_URL, token: process.env.INFLUXDB_KEY });
+        const queryApi = client.getQueryApi(process.env.INFLUXDB_ORG);
+
+        const query = `
+        from(bucket: "providers")
+            |> range(start: -28h, stop: -24h)
+            |> filter(fn: (r) => r["_measurement"] == "past_providers")
+        `;
+        const urlShell = `https://ui-map.shellrecharge.com/api/map/v2/markers/${lngS}/${lngF}/${latS}/${latF}/${zoomValue}`;
+
+        const response = await fetch(urlShell, {
+            headers: {
+                'Access-Control-Allow-Origin': '*',
+            },
+            type: 'GETS',
+            mode: 'cors',
+        });
+        const dataShell = await response.json();
+
+        const rows = await queryApi.collectRows(query);
+        const dataProviders = Object.entries(groupBy(rows, '_field'));
+
+        // Calculate average CO2/kwh per provider
+        let providersUsage = {};
+        for (provider in dataProviders) {
+            let count = 0;
+            let providerUsage = 0;
+
+            dataProviders[provider][1].forEach((timeRange) => {
+                providerUsage += timeRange._value;
+                count++;
+            });
+
+            providersUsage[dataProviders[provider][0]] = providerUsage / count;
+        }
+
+        console.log(providersUsage);
+
+        // Add provider usage to single pole (object) and pole score with that + distance to person
+        dataShell.map((pole) => {
+            // Lat -> Lng
+            const from = turf.point([parseFloat(req.query.lat).toFixed(16), parseFloat(req.query.lng).toFixed(16)]);
+            const to = turf.point([pole.coordinates.latitude, pole.coordinates.longitude]);
+
+            pole.operatorName = changeOperator(pole.operatorName);
+            pole['emissions'] = providersUsage[pole.operatorName];
+            pole['score'] = poleScore(pole['emissions']);
+            // Defaults to kilometres
+            pole['distance'] = turf.distance(from, to);
+        });
+
+        // Sort based on emissions and then on distance
+        dataShell.sort((a, b) => {
+            if (a.emissions === b.emissions) {
+                return a.distance < b.distance ? -1 : 1;
+            } else {
+                return a.emissions < b.emissions ? -1 : 1;
+            }
+        });
+
+        res.json(dataShell);
+    } catch (error) {
+        console.error(error);
+        res.json({ error });
+    }
+});
+```
