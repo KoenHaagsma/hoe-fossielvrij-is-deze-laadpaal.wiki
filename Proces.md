@@ -329,7 +329,7 @@ function addToMap(map, data) {
 
 export { addToMap };
 ```
-Daarnaast heb ik ook een schaal gemaakt van hoe vuil een paal is, dit op basis van de bron: [Electricity map](https://app.electricitymap.org/map):<br>
+Daarnaast heb ik ook een schaal gemaakt van hoe vuil een paal is, dit op basis van de bron: [Electricity map](https://app.electricitymap.org/map):<br><br>
 ![Kleurenschaal voor laadpalen](./images/kleurenschaal.png)
 
 **Om de data te krijgen ben ik bezig geweest met node en express om die data te laden, om er zo voor te zorgen dat ik de client ontlast.**
