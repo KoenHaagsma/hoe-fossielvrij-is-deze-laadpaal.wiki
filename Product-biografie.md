@@ -504,3 +504,8 @@ Het plan voor week 4 is om het design die ik heb gemaakt er sowieso in te krijge
 Net zoals in week 3 ga ik in week 4 weer heel veel doen aan de code en zorgen dat er in week 4 een compleet concept klaar staat.
 
 ## Week 4
+Zoals ik in week 3 gezegd dat ik het contrast zou laten zien tussen verschillende palen, ik heb nu voor een lijst gezorgd waarin de palen staan van 1 tot 10 waarbij 1 de beste laadpaal is, hier zorg ik ervoor dat de gebruikers een paal kunnen zoeken in een gezochte regio of eigen regio en daardoor kunnen gebruikers in de nabije toekomst kijken naar welke paal ze het best kunnen gaan.
+
+Ik ben in week 4 begonnen met het bouwen van een slider waarin de gebruiker 24 in de toekomst kan kijken door de slider heen en weer te bewegen hier hoe het eruitziet:
+
+![Slider preview](./images/sliderPreview.png)
