@@ -674,3 +674,104 @@ function poleList(map, clicked, zoom, allMarkers) {
 
 export { poleList };
 ```
+
+Daarnaast heb ik aan de addMarkers.js toegevoegd dat de list wordt gevuld wanneer de markers ook op de map geladen worden
+
+```javascript
+const sources = map.getStyle().sources;
+    // https://stackoverflow.com/a/53443378
+    const filteredSources = (({ composite, ...o }) => o)(sources);
+    console.log(filteredSources);
+    if (Object.entries(filteredSources).length === 1 || Object.entries(filteredSources).length === 0) {
+        const allMarkers = document.querySelectorAll('.custom-marker');
+        const allMarkersArray = [...allMarkers];
+        let bestPoles = [];
+        const regionValue = parseInt(document.querySelector('#region').value);
+        const regionContainer = document.querySelector('.region');
+
+        bestPoles = allMarkersArray.slice(
+            regionValue === 1 ? regionValue - 1 : (regionValue - 1) * 10,
+            allMarkersArray.length,
+        );
+
+        const listContainer = document.querySelector('.list-container');
+        listContainer.classList.remove('disabled');
+        const sliderValue = document.querySelector('#time').value;
+
+        const HTML = `
+        <ol>
+            ${bestPoles
+                .map(
+                    (bestPole, index) =>
+                        `<li class='${index} marker-${bestPole.markerTimeFrame[sliderValue]}'>
+                            <section><p>${index + 1}.</p><p>Laadpaal - ${bestPole.provider}</p></section>
+                            <section><p>Nu: <div class="power-${
+                                bestPole.markerTimeFrame[sliderValue]
+                            }"></div></p></section>
+                            <section><a target="_blank" href="http://www.google.com/maps/place/${
+                                bestPole.coordinates[1]
+                            },${bestPole.coordinates[0]}">Navigeer naar paal</a></section>
+                        </li>`,
+                )
+                .join('\n ')}
+        </ol>
+        `;
+
+        regionContainer.classList.remove('disabled');
+        renderElementAndClean(listContainer, HTML, 'afterbegin');
+    } else {
+        const counter = document.querySelector('.region > input');
+        const regionsMarkers = [];
+        const polesMarkers = [];
+
+        Object.entries(filteredSources).forEach(([key, val]) => {
+            const points = turf.points(val.data.geometry.coordinates[0]);
+            const formedObject = {
+                area: val.data.geometry.coordinates[0],
+                center: turf.center(points).geometry.coordinates,
+            };
+            regionsMarkers.push(formedObject);
+        });
+
+        const allMarkers = document.querySelectorAll('.custom-marker');
+        const allMarkersArray = [...allMarkers];
+
+        regionsMarkers.forEach((region) => {
+            const markersInRegion = [];
+            const points = region.area;
+            const polygon = turf.polygon([points]);
+
+            allMarkersArray.forEach((marker) => {
+                const point = turf.point(marker.coordinates);
+                const ifIsInPolygon = turf.booleanPointInPolygon(point, polygon);
+                if (!ifIsInPolygon) return;
+                markersInRegion.push(marker);
+            });
+            polesMarkers.push(markersInRegion);
+        });
+
+        counter.value = polesMarkers.length;
+        counter.max = polesMarkers.length;
+        const listContainer = document.querySelector('.list-container');
+        const sliderValue = document.querySelector('#time').value;
+        const HTML = `
+        <ol>
+            ${polesMarkers[counter.value - 1]
+                .map(
+                    (bestPole, index) =>
+                        `<li class='${index} marker-${bestPole.markerTimeFrame[sliderValue]}'>
+                            <section><p>${index + 1}.</p><p>Laadpaal - ${bestPole.provider}</p></section>
+                            <section><p>Nu: <div class="power-${
+                                bestPole.markerTimeFrame[sliderValue]
+                            }"></div></p></section>
+                            <section><a target="_blank" href="http://www.google.com/maps/place/${
+                                bestPole.coordinates[1]
+                            },${bestPole.coordinates[0]}">Navigeer naar paal</a></section>
+                        </li>`,
+                )
+                .join('\n ')}
+        </ol>
+        `;
+
+        renderElementAndClean(listContainer, HTML, 'afterbegin');
+```
