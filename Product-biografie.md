@@ -504,3 +504,86 @@ Het plan voor week 4 is om het design die ik heb gemaakt er sowieso in te krijge
 Net zoals in week 3 ga ik in week 4 weer heel veel doen aan de code en zorgen dat er in week 4 een compleet concept klaar staat.
 
 ## Week 4
+Zoals ik in week 3 gezegd dat ik het contrast zou laten zien tussen verschillende palen, ik heb nu voor een lijst gezorgd waarin de palen staan van 1 tot 10 waarbij 1 de beste laadpaal is, hier zorg ik ervoor dat de gebruikers een paal kunnen zoeken in een gezochte regio of eigen regio en daardoor kunnen gebruikers in de nabije toekomst kijken naar welke paal ze het best kunnen gaan.
+
+Ik ben in week 4 begonnen met het bouwen van een slider waarin de gebruiker 24 in de toekomst kan kijken door de slider heen en weer te bewegen hier hoe het eruitziet:
+
+![Slider preview](./images/sliderPreview.png)
+
+Hier de code om dit te laten werken:
+```javascript
+import { CONFIG } from './config/flashMessageConfig.js';
+
+function timeSlider(map) {
+    const slider = document.querySelector('#time');
+    const time = document.querySelector('.timeP');
+    const timeNow = new Date().getHours();
+
+    let timeFuture = parseInt(timeNow) + parseInt(slider.value);
+    if (timeFuture > 24) {
+        timeFuture -= 25;
+    }
+    time.innerText = `${timeFuture}:00`;
+
+    try {
+        let markers = document.querySelectorAll('.custom-marker');
+        const sources = map.getStyle().sources;
+        // https://stackoverflow.com/a/53443378
+        const filteredSources = (({ composite, ...o }) => o)(sources);
+        let bestPoles = document.querySelectorAll('.custom-marker-best-pole');
+        const bestPolesArray = [];
+
+        bestPoles.forEach((pole) => {
+            pole.classList.replace(pole.classList[1], pole.markerTimeFrame[slider.value]);
+        });
+
+        const filteredArray = Object.entries(filteredSources);
+
+        filteredArray.forEach((source) => {
+            let markersInPolygon = [];
+            let bestMarkerScore = 720;
+            let bestPole;
+
+            const polygonValues = source[1].data.geometry.coordinates;
+            const polygon = turf.polygon([polygonValues[0]]);
+            const markersArray = [...markers];
+
+            markersArray.forEach((marker) => {
+                const point = turf.point([marker.coordinates[0], marker.coordinates[1]]);
+                const ifIsInPolygon = turf.booleanPointInPolygon(point, polygon);
+                if (!ifIsInPolygon) return;
+                markersInPolygon.push(marker);
+            });
+
+            markersInPolygon.forEach((marker) => {
+                if (marker.markerTimeScore[slider.value] < bestMarkerScore) {
+                    bestMarkerScore = marker.markerTimeScore[slider.value];
+                    bestPole = marker;
+                }
+                marker.classList.replace(marker.classList[1], `marker-${marker.markerTimeFrame[slider.value]}`);
+            });
+            bestPolesArray.push(bestPole);
+        });
+
+        bestPolesArray.forEach((bestPole) => {
+            bestPole.classList.replace(bestPole.classList[1], 'custom-marker-best-pole');
+        });
+    } catch (error) {
+        console.error(error);
+        window.FlashMessage.error(error, CONFIG);
+        return;
+    }
+}
+
+export { timeSlider };
+```
+
+Hier heb ik gebruik gemaakt van Turf om te kunnen berekenen of het punt in de regio zit van waar de gebruiker heeft gezocht, dan kan ik binnen die regio de groenste paal tonen.
+
+Het werkt door dit op de slider te zetten:
+```javascript
+slider.addEventListener('input', (event) => {
+    event.preventDefault();
+    timeSlider(map);
+});
+```
