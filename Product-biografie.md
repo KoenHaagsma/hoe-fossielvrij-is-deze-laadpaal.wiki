@@ -775,3 +775,13 @@ const sources = map.getStyle().sources;
 
         renderElementAndClean(listContainer, HTML, 'afterbegin');
 ```
+
+Daarna ben ik bezig geweest met het feedback geven aan de gebruikers door error states en loading states erin te verwerken.
+Voor de flash messages heb ik gebruikt gemaakt van [Flash.js](https://www.npmjs.com/package/flash) dit omdat het me veel tijd bespaart door het zelf te gaan bouwen.
+
+De Flash messages werken nog niet bij alle errors maar ben er mee bezig om die allemaal te vullen.
+
+Naast dit alles ben ik bezig geweest met het opsplitsen van de code om het overzichtelijk te houden, dit mede omdat de codebase nu groot wordt door alle verschillende functies die ik nodig heb en om zo veel mogelijk DRY te schrijven.
+Zo ziet de file structuur er nu uit:
+
+![File structure](./images/fileStructure.png)
