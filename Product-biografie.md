@@ -970,3 +970,9 @@ function setupMap(position) {
 
 export { setupMap };
 ```
+
+Tijdens de bespreking met de opdrachtgever van week 4 kwam er naar voren dat ze zelf nog nooit zo naar de data hadden gekeken en dat dit wat ik nu heb inzicht brengt in wat ze allemaal kunnen met de data.
+
+In week 5 de afrondende week ben ik nog van plan om te zorgen dat gebruikers op de laadpunten kunnen klikken om meer details te kunnen zien over die specifieke paal, daarnaast wil ik ook nog het groene blok vullen met het beste laadmoment van die dag, dit kan nu omdat De Voorhoede een nieuwe query heeft geleverd waardoor we heel makkelijk zonder veel werk dat moment kunnen bepalen.
+
+## Week 5
