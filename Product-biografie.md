@@ -587,3 +587,7 @@ slider.addEventListener('input', (event) => {
     timeSlider(map);
 });
 ```
+
+Daarnaast ben ik bezig geweest met het zorgen dat de gebruikers doormiddel van een lijst door de map kunnen navigeren, daarnaast kunnen gebruikers dan erg snel zien in een gezochte regio waar de beste laadpaal is:
+
+![list preview](./images/listPreview.png)
