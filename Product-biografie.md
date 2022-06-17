@@ -582,8 +582,8 @@ Hier heb ik gebruik gemaakt van Turf om te kunnen berekenen of het punt in de re
 
 Het werkt door dit op de slider te zetten:
 ```javascript
-            slider.addEventListener('input', (event) => {
-                event.preventDefault();
-                timeSlider(map);
-            });
+slider.addEventListener('input', (event) => {
+    event.preventDefault();
+    timeSlider(map);
+});
 ```
