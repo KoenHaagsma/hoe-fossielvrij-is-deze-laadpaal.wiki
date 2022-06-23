@@ -58,13 +58,13 @@ Als elektrisch rijder, wil ik graag weten op welk moment er het minste fossiele 
 De oplossing die ik gemaakt heb zorgt ervoor dat gebruikers nu kunnen bekijken wat de beste laadpaal is, maar dit kunnen ze ook tot +24 uur, niet alleen op de eigen locatie, maar ook op een locatie waar de gebruiker naar toe gaat.
 
 Het is dus mogelijk om door middel van de eigen locatie te gebruiken te bekijken waar de gebruiker het best kan laden:
-1. Het begin met het klikken op de eigen locatie knop 'mijn locatie':<br></br>
+1. Het begin met het klikken op de eigen locatie knop 'mijn locatie':<br><br>
 ![Mijn locatie knop](./images/eigen_locatie.png)
-2. Map zoomt in op de locatie en toon de beste paal rest van de 10 palen en eigen locatie:<br></br>
+2. Map zoomt in op de locatie en toon de beste paal rest van de 10 palen en eigen locatie:<br><br>
 ![Zoom in 1](./images/zoom_in_1.png)
-3. De Slider kan worden bewogen om te zorgen dat de gebruiker in de toekomst kan kijken wanneer hij/zij het best kan laden:<br></br>
+3. De Slider kan worden bewogen om te zorgen dat de gebruiker in de toekomst kan kijken wanneer hij/zij het best kan laden:<br><br>
 ![Zoom in 2](./images/Zoom_in_2.png)
-4. De gebruiker kan klikken op een paal, om details over die paal te zien of er naar toe te navigeren: <br></br>
+4. De gebruiker kan klikken op een paal, om details over die paal te zien of er naar toe te navigeren: <br><br>
 ![Zoom in 3](./images/Zoom_in_3.png)
 
 Nadat de map is geladen voeg ik een event listener toe op de 'mijn locatie' knop.
