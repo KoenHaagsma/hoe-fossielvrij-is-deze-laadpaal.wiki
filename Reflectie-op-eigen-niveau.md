@@ -49,6 +49,12 @@ Tijdens dit project heb ik me daar niet echt op gefocused, dit omdat ik mapbox g
 |  | Testen - Er is minimaal drie keer getest. Er is een verslaglegging van de tests gedaan waarin de test-opzet wordt behandeld en er is een duidelijke conclusie beschreven met do's en dont's over hoe je goed kan testen. | | 
 |  | Testresultaten - Aan de hand van de tests wordt duidelijk gemaakt hoe deze hebben bijgedragen aan het verbeteren van het ontwerp of hoe dit een volgende keer beter of anders kan. | | 
 
+1. Project is uitgelegd en beschreven.
+2. Tijdens dit project heb ik niet extreem buiten de lijntjes getekend, dit omdat ik graag wou dat de basis van het project goed stond. Daarnaast was het designen van die basis al heel wat en zijn daar nog veel meer dingen die ik wil proberen en maken. Ik had nog wel wat nonsense kunnen toevoegen om misschien tot een uniek idee te komen, maar zoals hiervoor besproken niet aan toegekomen.
+3. De user scenario is niet uitgeschreven maar naarmate het project verliep steeds duidelijker wat de gebruiker wilt en wie de gebruiker nou uiteindelijk is. 
+4. Testen hebben we vooral gedaan tijdens de weekly check-ins daarnaast ook tijdens de reviews, uiteindelijk alles wat daar is uitgekomen heb ik neergezet in [Projects](https://github.com/KoenHaagsma/hoe-fossielvrij-is-deze-laadpaal/projects?type=beta) dit om alles bij te houden en te beslissen wat ik wel ga doen en niet ga doen.
+5. Test resultaten staan in [Projects](https://github.com/KoenHaagsma/hoe-fossielvrij-is-deze-laadpaal/projects?type=beta)
+
 ## Real time web
 
 | Deficiency | Criterion | Improvement |
