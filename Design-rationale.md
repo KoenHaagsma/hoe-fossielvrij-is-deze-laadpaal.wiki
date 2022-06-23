@@ -60,9 +60,11 @@ De oplossing die ik gemaakt heb zorgt ervoor dat gebruikers nu kunnen bekijken w
 Het is dus mogelijk om door middel van de eigen locatie te gebruiken te bekijken waar de gebruiker het best kan laden:
 1. Het begin met het klikken op de eigen locatie knop 'mijn locatie':
 ![Mijn locatie knop](./images/eigen_locatie.png)
+2. Map zoomt in op de locatie en toon de beste paal rest van de 10 palen en eigen locatie
 ![Zoom in 1](./images/zoom_in_1.png)
-![Zoom in 2](./images/zoom_in_2.png)
-![Zoom in 3](./images/zoom_in_3.png)
+3. 
+![Zoom in 2](./images/Zoom_in_2.png)
+![Zoom in 3](./images/Zoom_in_3.png)
 
 Nadat de map is geladen voeg ik een event listener toe op de 'mijn locatie' knop.
 
