@@ -74,3 +74,11 @@ Tijdens dit project heb ik me daar niet echt op gefocused, dit omdat ik mapbox g
 ## CSS to the rescue
 ### Rubric
 [CSS Rubric](https://cmda-minor-web.github.io/css-to-the-rescue-2122/beoordelingsformulier.html)
+
+Zelf vind ik dat ik veel meer had kunnen doen met CSS, zo had ik met CSS de kleur van de markers kunnen veranderen ipv voor elke kleur een andere marker te maken, daarnaast vind ik wel dat ik de CSS netjes heb gestructureerd en qua styling alles netjes heb gemaakt.
+
+Ook heb ik voor het menu dat omhoog klapt mooie transitions gebruikt, daardoor wordt de ervaring wat smoother.
+
+Tijdens het project heb ik ook nog geëxperimenteerd met scroll-snap, om te zorgen dat de lijst onderin samen met Intersection Observer optimaal werkt, er kan met scroll snap namelijk maar één element maar tegelijk worden getoont, dus als je slide snapt hij naar een ander element.
+
+Ik vind zelf dat ik er meer aan had kunnen doen zoals hierboven, ik heb het meeste met Javascript gedaan en niet nagedacht over wat ik eventueel had kunnen vervangen met CSS, misschien ook omdat ik het snel weet hoe ik het moet doen met JS maar niet met CSS.
