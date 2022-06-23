@@ -60,3 +60,5 @@ Tijdens dit project heb ik me daar niet echt op gefocused, dit omdat ik mapbox g
 |  | *Multi-user support* Multiple clients can connect to the server. Interaction works as expected and is not dependent on the number of clients. You can explain how your app approaches this. |  |
 
 ## CSS to the rescue
+### Rubric
+[CSS Rubric](https://cmda-minor-web.github.io/css-to-the-rescue-2122/beoordelingsformulier.html)
