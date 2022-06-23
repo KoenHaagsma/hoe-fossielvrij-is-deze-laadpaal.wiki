@@ -1,5 +1,3 @@
-# Design rationale
-
 ## Debriefing
 Dit is de debriefing voor het project Hoe fossielvrij is deze laadpaal, na aanleiding van het kennismakingsgesprek en de slides daarbij heb ik deze debriefing samengesteld.
 
@@ -27,7 +25,7 @@ Dit doen we omdat steeds meer mensen in Nederland en over de wereld elektrisch g
 Uiteindelijk wordt er een Web app geleverd die de gebruiker zeker op zijn mobiel kan gebruiken, niemand pakt namelijk even snel z'n laptop uit z'n broekzak. Die webapp moet ervoor zorgen dat de gebruiker kan zien op welk moment welke paal het groenst laad en waar de gebruiker het meest dichtbij is.
 De gebruiker daarbij motiveren om die paal te gebruiken is belangrijk, is de gebruiker in staat om nog iets verder te rijden om dan groen te laden.
 
-## Randvoorwaarden
+### Randvoorwaarden
 - Er zijn vier afspraken met de opdrachtgever gepland om te laten zien wat we in die tijd gemaakt hebben. Deze meetings vinden plaats bij de Voorhoede
 - Vragen kunnen gesteld worden via Slack aan zowel Tom (als het gaat om elektrisch laden, de gebruikers e.d.) en Victor (technische vragen)
 
