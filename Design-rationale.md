@@ -57,6 +57,7 @@ Als elektrisch rijder, wil ik graag weten op welk moment er het minste fossiele 
 
 De oplossing die ik gemaakt heb zorgt ervoor dat gebruikers nu kunnen bekijken wat de beste laadpaal is, maar dit kunnen ze ook tot +24 uur, niet alleen op de eigen locatie, maar ook op een locatie waar de gebruiker naar toe gaat.
 
+### Gebruikerslocatie
 Het is dus mogelijk om door middel van de eigen locatie te gebruiken te bekijken waar de gebruiker het best kan laden:
 1. Het begin met het klikken op de eigen locatie knop 'mijn locatie':<br><br>
 ![Mijn locatie knop](./images/eigen_locatie.png)
@@ -451,6 +452,8 @@ const allMarkers = document.querySelectorAll('.custom-marker');
 ```
 Hierin laad ik de palen ik laad de palen in van de laatst gezochte locatie, ik heb het nog niet voor elkaar om te zorgen dat de gebruiker door vorige regio's kan scrollen.
 
+### Tijdslider
+
 Ik laat in de afbeeldingen hierboven ook nog zien dat de gebruiker in de toekomst kan sliden om te bekijken hoe schoon een paal op een ander moment is, hieronder de slider code:
 ```javascript
 import { CONFIG } from './config/flashMessageConfig.js';
@@ -530,3 +533,216 @@ slider.addEventListener('input', (event) => {
 Wanneer de gebruiker dus de input veranderd wordt de timeSlider functie aangeroepen en veranderen de palen naar wat de waarde is op dat moment in de 24 length array die vastzit aan het element, daardoor is het vrij makkelijk te veranderen.
 
 Daarnaast verander ik ook nog de beste paal als een andere paal beter is.
+
+### Een locatie zoeken
+1. Zoeken naar een locatie: <br><br>
+![begin zoeken](./images/begin_scherm.png)
+2. Locatie laden en palen inladen: <br><br>
+![locaties laden](./images/Locatie_laden.png)
+
+Doormiddel van de [geocoder van MapBox](https://docs.mapbox.com/mapbox-gl-js/example/mapbox-gl-geocoder/) kan ik op locatie zoeken en die laadpalen in die regio ophalen:
+```javascript
+// Geocoder on search and found a location then ->
+    geocoder.on('result', async (event) => {
+        // Add geocoder to map (Location finder)
+        const loadedMap = document.querySelector('#map');
+        Loading.start(loadedMap);
+        try {
+            let coordinates = {};
+            const plusMinus = 0.01;
+
+            if (event.result.bbox === undefined || event.result.bbox === null || !event.result.bbox) {
+                coordinates = {
+                    lngF: event.result.center[0] - plusMinus,
+                    lngS: event.result.center[0] + plusMinus,
+                    latF: event.result.center[1] - plusMinus,
+                    latS: event.result.center[1] + plusMinus,
+                };
+            } else {
+                coordinates = {
+                    lngF: event.result.bbox[0],
+                    lngS: event.result.bbox[2],
+                    latF: event.result.bbox[1],
+                    latS: event.result.bbox[3],
+                };
+            }
+            const response = await fetch(
+                `/poles?lngF=${coordinates.lngF}&latF=${coordinates.latF}&lngS=${coordinates.lngS}&latS=${coordinates.latS}`,
+            );
+            const data = await response.json();
+
+            drawRegion(map, coordinates, event.result.id);
+
+            // TODO: Add state for no poles found
+            if (!data || data === undefined || data.length === 0) return;
+
+            // Add all other markers
+            addMarkers(map, data.slice(0, maxMarkers));
+            Loading.remove();
+        } catch (error) {
+            // Catch error if area was already searched for and return afterwards
+            console.error(error);
+            window.FlashMessage.error('The location you searched for is already loaded on the map');
+            Loading.remove();
+            return;
+        }
+```
+
+Geocoder heeft ook een event waarmee ik kan reageren op de locatie die wordt opgehaald door de geocoder. Ik probeer hier de locatie terug te krijgen vanuit mijn eigen server en die locaties worden weer terug gestuurd naar de client en ingeladen doormiddel van de functies die hierboven staan.
+
+Hier de functie die de data weer terugstuurt naar de client vanaf de server:
+```javascript
+app.get('/poles', async (req, res) => {
+    const zoomValue = 100;
+    const lngF = parseFloat(req.query.lngF);
+    const lngS = parseFloat(req.query.lngS);
+    const latF = parseFloat(req.query.latF);
+    const latS = parseFloat(req.query.latS);
+
+    try {
+        const client = new InfluxDB({ url: process.env.INFLUXDB_URL, token: process.env.INFLUXDB_KEY });
+        const queryApi = client.getQueryApi(process.env.INFLUXDB_ORG);
+
+        const query = `
+        from(bucket: "providers")
+            |> range(start: -49h, stop: -24h)
+            |> filter(fn: (r) => r["_measurement"] == "past_providers")
+        `;
+        const urlShell = `https://ui-map.shellrecharge.com/api/map/v2/markers/${lngF}/${lngS}/${latF}/${latS}/${zoomValue}`;
+
+        const response = await fetch(urlShell, {
+            headers: {
+                'Access-Control-Allow-Origin': '*',
+            },
+            type: 'GET',
+            mode: 'cors',
+        });
+        const dataShell = await response.json();
+        const rows = await queryApi.collectRows(query);
+        const dataProviders = Object.entries(groupBy(rows, '_field'));
+
+        // Calculate average CO2/kwh per provider
+        let providersUsage = {};
+        for (provider in dataProviders) {
+            const futureDataScore = [];
+            const futureData = [];
+
+            for (prov in dataProviders[provider][1]) {
+                futureDataScore.push(poleScore(dataProviders[provider][1][prov]._value));
+                futureData.push(dataProviders[provider][1][prov]._value);
+            }
+
+            providersUsage[dataProviders[provider][0]] = dataProviders[provider][1][0]._value;
+            providersUsage[`${dataProviders[provider][0]}-timeFrame`] = futureDataScore;
+            providersUsage[`${dataProviders[provider][0]}-timeScore`] = futureData;
+        }
+
+        // Add provider usage to single pole (object) and pole score with that + distance to person
+        let biggestValue = 0;
+        dataShell.map((pole) => {
+            // Lat -> Lng
+            const from = turf.point([parseFloat(latF).toFixed(16), parseFloat(lngF).toFixed(16)]);
+            const to = turf.point([pole.coordinates.latitude, pole.coordinates.longitude]);
+
+            pole.operatorName = changeOperator(pole.operatorName);
+            pole['emissions'] = providersUsage[pole.operatorName];
+            // For dynamic emissions
+            if (pole['emissions'] >= biggestValue) {
+                biggestValue = pole['emissions'];
+            }
+            pole['score'] = poleScore(pole['emissions'], biggestValue);
+            // Defaults to kilometres
+            pole['distance'] = turf.distance(from, to);
+            pole['timeFrame'] = providersUsage[`${pole.operatorName}-timeFrame`];
+            pole['timeFrameScore'] = providersUsage[`${pole.operatorName}-timeScore`];
+        });
+
+        // Sort based on emissions and then on distance
+        dataShell.sort((a, b) => {
+            if (a.emissions === b.emissions) {
+                return a.distance < b.distance ? -1 : 1;
+            } else {
+                return a.emissions < b.emissions ? -1 : 1;
+            }
+        });
+
+        res.json(dataShell);
+    } catch (error) {
+        console.error(error);
+        res.json({ error });
+    }
+});
+```
+
+De data wordt opgehaald uit API's die De Voorhoede en de Green Caravan hebben aangeleverd, hier stuur ik alle data mee die nodig is ik return dan ook een array van objecten die bestaan uit de palen met:
+- Locatie coordinates
+- Emissions
+- Afstand tot user
+- Operator name
+- Array van 24 integers die ik gebruik om de slider te laten werken.
+
+Daarnaast kloppen de operator names niet met de data die we hebben, de data die we hebben haalt operators op die geen energie leveren maar juist van wie de palen zijn daarom vervorm ik de data even naar een provider die wel energie levert:
+
+```javascript
+const changeOperator = (operatorName) => {
+    if (operatorName === undefined) return 'BudgetEnergie';
+    switch (operatorName) {
+        case 'PitPoint':
+            return 'Essent';
+        case 'NL-EVB':
+            return 'Engie';
+        case 'Allego':
+            return 'DVEP_Energie';
+        case 'EV-Box':
+            return 'Om_nieuwe_energie';
+        case 'Community by Shell Recharge':
+            return 'DVEP_Energie';
+        case 'PZEM':
+            return 'NLE';
+        case 'Blue Current':
+            return 'DVEP_Energie';
+        case 'E-Flux':
+            return 'Oxxio';
+        case 'Abel&co':
+            return 'PZEM';
+        case 'Fastned':
+            return 'Delta';
+        case 'Alfen':
+            return 'Essent';
+        case 'Joulz\t':
+            return 'Oxxio';
+        case undefined:
+            return 'Essent';
+        case 'Allego - Groningen and Drenthe':
+            return 'EasyEnergy';
+        case 'Allego - Overijssel and Gelderland':
+            return 'Oxxio';
+        case 'Shell Recharge':
+            return 'DVEP_Energie';
+        case 'Just Plugin':
+            return 'PZEM';
+        case 'Engie':
+            return 'Engie';
+        case 'ConnectNed':
+            return 'Oxxio';
+        case 'AVIA Netherlands':
+            return 'NLE';
+        case 'Delta-timeScore':
+            return 'EasyEnergy';
+        case 'LastMileSolutions':
+            return 'Engie';
+        case 'EVnetNL':
+            return 'Oxxio';
+        case 'Awesems':
+            return 'Oxxio';
+        case 'F1RST':
+            return 'EasyEnergy';
+        default:
+            return operatorName;
+    }
+};
+
+module.exports = { changeOperator };
+```
+
+Een simpele switch die een string veranderd in een andere string die wel stroom bevat.
