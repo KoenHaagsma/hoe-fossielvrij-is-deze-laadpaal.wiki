@@ -371,7 +371,7 @@ export { addUserLocation };
 De beste marker en de user location marker toevoegen komt op hetzelfde neer, ik voeg een marker toe aan de map en die render ik daarna met .addTo(), daarnaast voeg ik bij de beste paal en de andere markers een pop-up toe zodat de gebruikers kunnen klikken op een paal en daardoor wat meer details kunnen zien over die desbetreffende paal. Dit doe ik doormiddel van: .setPopUp(popup) waar de gegeven parameter dynamische HTML is die ik set.
 
 - AddBestMarker
-```
+```javascript
 function addBestPole(map, bestPole) {
     const HTMLMarker = document.createElement('div');
     HTMLMarker.className = 'custom-marker';
@@ -408,7 +408,7 @@ Nadat alles is geladen en de palen weergegeven zijn wordt de lijst gevuld onderi
 
 _Het laden van de lijst:_
 Het laden van de lijst gebeurt al wanneer de palen worden toegevoegd, dit omdat het in één handeling gebeurt dus hier een snippit van de addMarkers functie:
-```
+```javascript
 const allMarkers = document.querySelectorAll('.custom-marker');
         const allMarkersArray = [...allMarkers];
         let bestPoles = [];
