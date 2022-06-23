@@ -9,6 +9,17 @@
 |  | *Data management* - you understand how you can work with an external API using asynchronous code. You can retrieve data, manipulate and dynamically convert it to structured html |  |
 |  | *Project* - your app is working and published on GitHub Pages. Your project is thoroughly documented in the `README.md` file in your repository.  |  |
 
+1. Deze interface heb zelf gebouwd en gemaakt daarnaast getest tijdens de weekle check-ups, de interface netjes uitgebouwd en gezorgd dat hij goed werkt op het scherm dat ik gebruik bij de EXPO. Daarnaast design principle toegepast:
+- Forms follows function
+
+Het designen van de UI vond ik wel lastig, het meeste design is gekomen uit de feedback tijdens de reviews op school en de check-ins bij de Voorhoede.
+
+2. De code is netjes gestructureerd en gemoduleerd, had nog meer gekunt maar vanwege tijdskwestie niet nog meer gedaan, door het moduleren heb ik geprobeerd om zoveel mogelijk DRY te schrijven.
+
+3. Meerdere API's gebruikt en ingeladen, daarnaast ook mijn eigen server gebruikt om data in te laden, de data ordt async ingeladen en gemanipuleerd zodat ik alleen naar de client stuur wat ik nodig heb.
+
+4. De app is gepubliceerd via Heroku en werkt netjes online, de readme is compleet en onderbouwt wat de app is, daarnaast in de wiki uitgebreid geschreven over het process en de code
+
 ## Progressive web apps
 
 ## Browser technologies
