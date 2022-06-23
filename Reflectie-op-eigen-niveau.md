@@ -1,5 +1,3 @@
-## Algemene reflectie op het project
-
 ## Web app from scratch
 ### Rubric
 | Deficiency | Criterion | Improvement |
@@ -37,6 +35,9 @@ Het designen van de UI vond ik wel lastig, het meeste design is gekomen uit de f
 4. Ik heb niet echt nagedacht over de critical render path, dit omdat de applicatie zwaar afhangt van internet doordat ik Mapbox gebruik, mapbox fetched constant stukjes van de map waardoor een critical render path lastig wordt.
 
 ## Browser technologies
+Tijdens browser technologies gingen we kijken naar progressive enhancement vanuit HTML verder enhancen naar CSS naar JS, we houden hiermee rekening met telefoons, internet, browsers. Die nog niet alles ondersteunen en waardoor sommige technieken niet werken.
+
+Tijdens dit project heb ik me daar niet echt op gefocused, dit omdat ik mapbox gebruikt, nu ik erover nadenk had het wel gekunt, doormiddel van alleen een lijst in laden van de locatie zijn/haar gebruiker zorg ik ervoor dat ik geen mapbox hoef te gebruiken. Daarnaast wordt dat lastig omdat ik wel de locatie van de gebruiker nodig heb en dat gaat via de navigator geolocation api wat ook JS is.
 
 ## Human centered design
 
