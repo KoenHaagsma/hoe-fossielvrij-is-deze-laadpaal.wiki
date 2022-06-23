@@ -1,5 +1,3 @@
-# Reflectie op eigen niveau
-
 ## Algemene reflectie op het project
 
 ## Web app from scratch
