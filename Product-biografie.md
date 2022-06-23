@@ -1,5 +1,3 @@
-# Product biografie
-
 ## Week 1
 
 Week 1 zijn we begonnen met een kennismakingsgesprek met de opdrachtgever, hier kon ik helaas niet bij zijn maar gelukkig is er een opname gemaakt waardoor ik het het kunnen terugkijken, daarnaast heb ik mezelf nog even voorgesteld in Slack zodat ze weten wie ik ben.
@@ -976,3 +974,8 @@ Tijdens de bespreking met de opdrachtgever van week 4 kwam er naar voren dat ze 
 In week 5 de afrondende week ben ik nog van plan om te zorgen dat gebruikers op de laadpunten kunnen klikken om meer details te kunnen zien over die specifieke paal, daarnaast wil ik ook nog het groene blok vullen met het beste laadmoment van die dag, dit kan nu omdat De Voorhoede een nieuwe query heeft geleverd waardoor we heel makkelijk zonder veel werk dat moment kunnen bepalen.
 
 ## Week 5
+Week 5 is de week van het afronden, we zijn dinsdag daarmee begonnen met een eind demo voor De Voorhoede en de Green Caravan, hier lieten we nog even weten wat we precies hebben gedaan en wat nu uiteindelijk het eindproduct is geworden.
+
+Op donderdag ben ik bezig geweest met het afronden van alle documentatie die nodig is, daarnaast heb ik nog even mijn zero state aangepast om te zorgen dat de applicatie duidelijk is voor bij de EXPO.
+
+De vrijdag van deze week hebben we de EXPO op school en daarmee als alles goed gaat is het project daarmee afgerond
