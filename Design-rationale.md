@@ -781,6 +781,7 @@ module.exports = { poleScore };
 ```
 
 ### Beste tijd om te laden
+![Beste tijd onderin](./images/beste_tijd.png)
 Ook laad ik dynamisch de beste tijd om te laden is, dit omdat de gebruiker dan naar die tijd kan kijken en daardoor de bewuste keuze kan maken, om dit in te laden is ons makkelijk gemaakt omdat we heel makkelijk alle tijden in de volgende 24 uur kunnen ophalen en met een simpele reduce kan ik dan de beste waarde eruithalen.
 
 ```javascript
