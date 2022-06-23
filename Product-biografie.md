@@ -1,5 +1,3 @@
-# Product biografie
-
 ## Week 1
 
 Week 1 zijn we begonnen met een kennismakingsgesprek met de opdrachtgever, hier kon ik helaas niet bij zijn maar gelukkig is er een opname gemaakt waardoor ik het het kunnen terugkijken, daarnaast heb ik mezelf nog even voorgesteld in Slack zodat ze weten wie ik ben.
