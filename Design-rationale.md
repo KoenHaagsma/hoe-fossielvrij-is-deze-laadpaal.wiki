@@ -39,6 +39,13 @@ De gebruikers van het eindproduct zijn: Elektrische plug-in autorijders die lade
 N.V.T.
 
 ## Het probleem
+Het probleem is vrij simpel: de elektriciteit die in elektrische auto's gaan is niet altijd schoon en daarom rijden die auto's dan niet schoon, dit omdat de energie die in de auto's gaat dan opgewekt is door bronnen die CO2 uitstoten dat betekent dat de auto's niet groen rijden en alsnog CO2 uitstoten.
+
+De Green Caravan zoekt naar een oplossing om gebruikers bewust te maken en/of te motiveren om op een ander moment te gaan laden omdat op dat moment de stroom groener is dan op een ander moment dit kan komen doordat de stroom die we opwekken dan komt vanuit zonnepanelen, windmolens of hydro.
+
+In de debriefing is er meer te lezen voor wie het is en wat de aanleiding is van dit allemaal: [Debriefing hierboven](##Debriefing)
+
+Nu heeft de Green Caravan een hele boel data verzameld waar we wat mee kunnen, het oplossen van dit probleem kunnen we dan ook gedeeltelijk met de data die we hebben gekregen, hieronder in de [oplossing](##Oplossing) is dan ook te zien wat ik er mee gedaan heb:
 
 ## Oplossing
 
