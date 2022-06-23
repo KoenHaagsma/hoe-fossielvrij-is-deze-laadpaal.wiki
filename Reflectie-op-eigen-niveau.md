@@ -65,6 +65,12 @@ Tijdens dit project heb ik me daar niet echt op gefocused, dit omdat ik mapbox g
 |  | *Data management* The server maintains a data model and each client is continuously updated with the correct data. |  |
 |  | *Multi-user support* Multiple clients can connect to the server. Interaction works as expected and is not dependent on the number of clients. You can explain how your app approaches this. |  |
 
+1. De app werkt op Heroku, daarnaast is het project gedocumenteerd en volledig.
+2. Ik heb wel nagedacht om real time functionaliteit toe te voegen maar dat ging dan alleen over de locatie van de gebruiker, dit uiteindelijk niet toegepast om te zorgen dat de gebruiker met een druk op de knop de eigen locatie kan zoeken. Dus geen real time functies toegevoegd.
+3. De real time interactie is er niet dus die manipuleert ook geen data, daarnaast kan de gebruiker wel data manipuleren door verschillende locaties op te zoeken en of de eigen locatie te veranderen.
+4. Data management is niet toegepast omdat er geen multiple client support is die met elkaar interactie kunnen hebben.
+5. Hetzelfde geld als hierboven bij punt 4.
+
 ## CSS to the rescue
 ### Rubric
 [CSS Rubric](https://cmda-minor-web.github.io/css-to-the-rescue-2122/beoordelingsformulier.html)
