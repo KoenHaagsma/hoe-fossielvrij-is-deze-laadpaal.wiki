@@ -11,7 +11,6 @@
 
 1. Deze interface heb zelf gebouwd en gemaakt daarnaast getest tijdens de weekle check-ups, de interface netjes uitgebouwd en gezorgd dat hij goed werkt op het scherm dat ik gebruik bij de EXPO. Daarnaast design principle toegepast:
 - Forms follows function
-
 Het designen van de UI vond ik wel lastig, het meeste design is gekomen uit de feedback tijdens de reviews op school en de check-ins bij de Voorhoede.
 
 2. De code is netjes gestructureerd en gemoduleerd, had nog meer gekunt maar vanwege tijdskwestie niet nog meer gedaan, door het moduleren heb ik geprobeerd om zoveel mogelijk DRY te schrijven.
