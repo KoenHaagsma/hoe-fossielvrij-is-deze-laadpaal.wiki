@@ -28,6 +28,14 @@ Het designen van de UI vond ik wel lastig, het meeste design is gekomen uit de f
 |  |*Service Worker* You’ve implemented a usefull Service Worker and show it’s working in an activity diagram. |  |
 |  |*Critical render path* You’ve enhanced the critical render path for a better runtime or percieved performance in multiple ways and have described how you managed to do this. |  |
 
+1. De app is helemaal gedocumenteerd en netjes beschreven, daarnaast niet gewerkt aan de documentatie van client- en serverside rendering, activity diagram en een service worker uitleg, dit omdat het niet nodig was voor de meesterproef.
+
+2. De app is deels serverside en deels clientside, de map die wordt geladen wordt compleet client side ingeladen en de punten die geplot worden is allemaal client side, de data die ik nodig heb en de fetches doe ik allemaal op de server om toch de client te ontlasten, hierdoor is er weinig delay tussen het laden van de map en het laden van alle punten. Ik vind zelf dat ik dit heel goed heb toegepast, de client wordt zoveel mogelijk ontlast en alle data manipulatie wordt gedaan op de server.
+
+3. Ik heb een service worker gebruikt om afbeeldingen te cachen die ik nodig heb, daarnaast cache ik de homepagina zodat die niet nog een keer ingeladen moet worden. Ik vind zelf dat de service worker nog niet helemaal goed werkt omdat ik de offline pagina maar niet aan de praat kreeg, ik ontvang de fetch events waarop die zou moeten catchen maar het lukt me alsnog niet, daarnaast werken de rest van de functionaliteiten van de service worker wel.
+
+4. Ik heb niet echt nagedacht over de critical render path, dit omdat de applicatie zwaar afhangt van internet doordat ik Mapbox gebruik, mapbox fetched constant stukjes van de map waardoor een critical render path lastig wordt.
+
 ## Browser technologies
 
 ## Human centered design
