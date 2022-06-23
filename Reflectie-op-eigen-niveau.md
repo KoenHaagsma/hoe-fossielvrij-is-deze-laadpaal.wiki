@@ -40,6 +40,15 @@ Tijdens browser technologies gingen we kijken naar progressive enhancement vanui
 Tijdens dit project heb ik me daar niet echt op gefocused, dit omdat ik mapbox gebruikt, nu ik erover nadenk had het wel gekunt, doormiddel van alleen een lijst in laden van de locatie zijn/haar gebruiker zorg ik ervoor dat ik geen mapbox hoef te gebruiken. Daarnaast wordt dat lastig omdat ik wel de locatie van de gebruiker nodig heb en dat gaat via de navigator geolocation api wat ook JS is.
 
 ## Human centered design
+### Rubric
+| Ontoereikend  | Criteria  |  Verbetering |
+|---|---|---|
+|  | Readme - In de beschrijving van het project staat de opdracht uitgelegd, is het probleem duidelijk beschreven en hoe het probleem is opgelost. | | 
+|  | Design Principles - Student laat zien hoe de Exclusive Design Principles zijn toegepast in het ontwerp. De principes study situation, prioritise identity, ignore conventions en add nonsense zijn goed uitgelegd. Aan de hand van de principes wordt duidelijk gemaakt hoe deze hebben bijgedragen aan het verbeteren van het ontwerp. | | 
+|  | User Needs - Er is een user scenario geschreven dat aansluit bij de identiteit van de test persoon. Er is een duidelijk en volledig user scenario geschreven dat antwoord geeft op de 4 w-vragen: Who? What? How? en Why? | | 
+|  | Testen - Er is minimaal drie keer getest. Er is een verslaglegging van de tests gedaan waarin de test-opzet wordt behandeld en er is een duidelijke conclusie beschreven met do's en dont's over hoe je goed kan testen. | | 
+|  | Testresultaten - Aan de hand van de tests wordt duidelijk gemaakt hoe deze hebben bijgedragen aan het verbeteren van het ontwerp of hoe dit een volgende keer beter of anders kan. | | 
+
 
 ## Real time web
 
